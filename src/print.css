@@ -1,0 +1,111 @@
+/* Estilos para impresión de recetas */
+@media print {
+  /* Ocultar elementos de navegación y UI */
+  .no-print,
+  nav,
+  footer,
+  button,
+  .MuiAppBar-root,
+  .MuiButton-root,
+  .MuiIconButton-root,
+  .MuiTabs-root {
+    display: none !important;
+  }
+
+  /* Ajustar el contenedor principal */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Optimizar el layout para impresión */
+  .receta-detalle-print {
+    max-width: 100% !important;
+    padding: 20px !important;
+  }
+
+  /* Asegurar que las imágenes se impriman bien */
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  /* Evitar saltos de página dentro de secciones importantes */
+  .MuiPaper-root,
+  .ingredientes-section,
+  .pasos-section {
+    page-break-inside: avoid;
+  }
+
+  /* Mejorar la legibilidad del texto */
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    color: #000 !important;
+  }
+
+  p, li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Ajustar el tamaño de fuente para impresión */
+  body {
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  h1 {
+    font-size: 24pt;
+  }
+
+  h2 {
+    font-size: 18pt;
+  }
+
+  h3, h4 {
+    font-size: 14pt;
+  }
+
+  /* Hacer que los chips se vean bien en impresión */
+  .MuiChip-root {
+    border: 1px solid #333 !important;
+    background-color: transparent !important;
+    color: #000 !important;
+  }
+
+  /* Asegurar que las listas se vean bien */
+  ul, ol {
+    padding-left: 20px;
+  }
+
+  /* Eliminar sombras y efectos visuales innecesarios */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Optimizar el uso de tinta */
+  .MuiPaper-root {
+    background: white !important;
+    border: 1px solid #ddd !important;
+  }
+
+  /* Añadir información de URL al final */
+  .receta-detalle-print::after {
+    content: "Impreso desde: " attr(data-url);
+    display: block;
+    margin-top: 30px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+    font-size: 9pt;
+    color: #666;
+  }
+}
+
+/* Ajustes adicionales para impresión en blanco y negro */
+@media print and (monochrome) {
+  * {
+    color: black !important;
+    background: white !important;
+  }
+}
